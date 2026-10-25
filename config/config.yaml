@@ -1,0 +1,52 @@
+# Configuration for the real-time IPS.
+# Every tunable lives here so the live system and the offline tools agree.
+
+# Number of packets observed before a flow is classified.
+# The offline trainer sweeps several values; the live system uses one.
+early_n: 5
+
+# Packet-count values the offline trainer evaluates (plus a full-flow baseline,
+# represented internally by a large cap). This produces the accuracy-vs-N curve.
+n_sweep: [3, 5, 10, 20]
+
+# Per-source sliding window (seconds) for scan/flood context features.
+source_window_seconds: 5.0
+
+# --- Live decision engine -------------------------------------------------
+decision:
+  # Minimum classifier confidence (0-1) before an attack flow is actioned.
+  confidence_threshold: 0.90
+  # How many suspicious flows from the same source before it is blocked.
+  # 1 = block on first confident detection. Higher = more conservative.
+  repeat_offense: 1
+  # Seconds a block stays in the firewall table before auto-expiring.
+  block_ttl_seconds: 300
+  # Addresses that are never blocked (router, DNS, teammates, loopback).
+  # Supports plain IPs; extend as needed for your lab network.
+  whitelist:
+    - 127.0.0.1
+    - 192.168.1.1        # example: router/gateway  -- EDIT for your network
+  # Labels that are treated as "benign" and never trigger a block.
+  benign_labels:
+    - BENIGN
+    - Benign
+
+# --- Live capture ---------------------------------------------------------
+capture:
+  interface: en0          # macOS Wi-Fi is typically en0; check `ifconfig`
+  # BPF filter applied at capture time (speed). IP only by default.
+  bpf: "ip"
+
+# --- Firewall response ----------------------------------------------------
+firewall:
+  # "pf"  -> real pfctl backend (macOS, requires sudo + loaded anchor)
+  # "dry" -> DryRunBlocker, logs intended blocks only (safe anywhere)
+  backend: dry
+  anchor: ids_ips
+  table: blocklist
+
+# --- Logging --------------------------------------------------------------
+logging:
+  alerts_file: logs/alerts.jsonl
+  blocks_file: logs/blocks.jsonl
+  level: INFO

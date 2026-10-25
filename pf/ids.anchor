@@ -1,0 +1,10 @@
+# pf anchor for the IPS. Loaded into a DEDICATED anchor so the Mac's system
+# firewall configuration is never modified. See pf/setup_pf.sh.
+#
+# Drop anything from a source address in the <blocklist> table. The pipeline
+# adds/removes addresses with:  pfctl -a ids_ips -t blocklist -T add/delete <ip>
+#
+# `quick` makes the match terminal. `persist` keeps the table alive when empty.
+table <blocklist> persist
+block drop in quick from <blocklist> to any
+block drop out quick from any to <blocklist>

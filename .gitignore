@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Generated artifacts (regenerate with the pipeline)
+data/*.csv
+models/*.joblib
+models/*.json
+logs/
+results/
+
+# Synthetic fixtures (regenerate: python scripts/make_synthetic_pcaps.py)
+tests/fixtures/*.pcap
+tests/fixtures/labels.csv
+
+# Keep your captured LAB dataset under data/ out of git unless intended:
+# data/*.pcap
+
+cic/
+*.pcap
+*.zip
