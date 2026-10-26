@@ -87,9 +87,14 @@ def main():
 
     def _style(df):
         def color(row):
-            c = "#4a1d1d" if row.get("kind") == "block" else (
-                "#3a2d10" if row.get("kind") == "alert" else "")
-            return [f"background-color: {c}"] * len(row)
+            k = row.get("kind")
+            if k == "block":
+                s = "background-color: #fde2e2; color: #7f1d1d"   # light red, dark text
+            elif k == "alert":
+                s = "background-color: #fff4d6; color: #7a4a00"   # light amber, dark text
+            else:
+                s = "background-color: #ffffff; color: #111827"   # white, dark text
+            return [s] * len(row)
         try:
             return df.style.apply(color, axis=1)
         except Exception:

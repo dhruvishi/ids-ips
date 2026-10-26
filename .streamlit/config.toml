@@ -1,0 +1,8 @@
+# Streamlit theme for the IPS dashboard — high-contrast, readable in any browser.
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#111827"
+font = "sans serif"

@@ -20,7 +20,7 @@ decision:
   # 1 = block on first confident detection. Higher = more conservative.
   repeat_offense: 1
   # Seconds a block stays in the firewall table before auto-expiring.
-  block_ttl_seconds: 300
+  block_ttl_seconds: 3600
   # Addresses that are never blocked (router, DNS, teammates, loopback).
   # Supports plain IPs; extend as needed for your lab network.
   whitelist:
