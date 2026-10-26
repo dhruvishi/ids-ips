@@ -18,7 +18,7 @@ decision:
   confidence_threshold: 0.90
   # How many suspicious flows from the same source before it is blocked.
   # 1 = block on first confident detection. Higher = more conservative.
-  repeat_offense: 1
+  repeat_offense: 2
   # Seconds a block stays in the firewall table before auto-expiring.
   block_ttl_seconds: 3600
   # Addresses that are never blocked (router, DNS, teammates, loopback).
