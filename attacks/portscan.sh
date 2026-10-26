@@ -6,4 +6,4 @@ PORTS="${2:-1-1000}"
 require_private_target "$VICTIM"
 need_tool nmap nmap
 echo "SYN-scanning $VICTIM ports $PORTS ..."
-sudo nmap -sS -p "$PORTS" -T4 "$VICTIM"
+sudo nmap -sS -Pn -p "$PORTS" -T4 "$VICTIM"
