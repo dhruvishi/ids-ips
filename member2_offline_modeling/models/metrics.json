@@ -1,0 +1,305 @@
+{
+  "targets": {
+    "1": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9987000508675747,
+        "macro_f1": 0.9984185336773427,
+        "weighted_f1": 0.9987001080828097,
+        "per_class_f1": {
+          "BENIGN": 0.999169533752521,
+          "BOTNET": 0.998639455782313,
+          "BRUTE_FORCE": 0.998167379352474,
+          "DDOS": 0.9981804949053857,
+          "DOS": 0.9976890062726973,
+          "PORT_SCAN": 0.9986653319986654
+        },
+        "infer_us_per_sample": 2.2296529701011503
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9987565703950715,
+        "macro_f1": 0.9986917540898244,
+        "weighted_f1": 0.9987565337060424,
+        "per_class_f1": {
+          "BENIGN": 0.999169730755545,
+          "BOTNET": 1.0,
+          "BRUTE_FORCE": 0.998776758409786,
+          "DDOS": 0.9981811567842852,
+          "DOS": 0.9973579920739762,
+          "PORT_SCAN": 0.9986648865153538
+        },
+        "infer_us_per_sample": 1.8579994348047164
+      }
+    },
+    "3": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9992087266150455,
+        "macro_f1": 0.9988892639776216,
+        "weighted_f1": 0.9992088472018535,
+        "per_class_f1": {
+          "BENIGN": 0.9997033521210323,
+          "BOTNET": 0.998639455782313,
+          "BRUTE_FORCE": 0.9990828492815653,
+          "DDOS": 0.9987279665636926,
+          "DOS": 0.9983503794127351,
+          "PORT_SCAN": 0.9988315807043899
+        },
+        "infer_us_per_sample": 1.472898886565269
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9994348047250325,
+        "macro_f1": 0.9993544902269892,
+        "weighted_f1": 0.9994348877832712,
+        "per_class_f1": {
+          "BENIGN": 0.9997626676159962,
+          "BOTNET": 1.0,
+          "BRUTE_FORCE": 0.9990828492815653,
+          "DDOS": 0.9992735197965855,
+          "DOS": 0.9990095741168703,
+          "PORT_SCAN": 0.9989983305509182
+        },
+        "infer_us_per_sample": 1.3403323348216605
+      }
+    },
+    "5": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9994913242525293,
+        "macro_f1": 0.9990129915405461,
+        "weighted_f1": 0.9994912478190444,
+        "per_class_f1": {
+          "BENIGN": 0.9995254478585834,
+          "BOTNET": 0.9972826086956522,
+          "BRUTE_FORCE": 1.0,
+          "DDOS": 0.9998274374460742,
+          "DOS": 0.9974424552429667,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.493752218391473
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9996043633075228,
+        "macro_f1": 0.999485960269266,
+        "weighted_f1": 0.9996045446108635,
+        "per_class_f1": {
+          "BENIGN": 0.9996440014239943,
+          "BOTNET": 1.0,
+          "BRUTE_FORCE": 1.0,
+          "DDOS": 0.9998274374460742,
+          "DOS": 0.9974443227455275,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.1009980218166266
+      }
+    },
+    "10": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9994348047250325,
+        "macro_f1": 0.9987815614110941,
+        "weighted_f1": 0.9994346802607649,
+        "per_class_f1": {
+          "BENIGN": 0.9994068098232294,
+          "BOTNET": 0.9959072305593452,
+          "BRUTE_FORCE": 1.0,
+          "DDOS": 1.0,
+          "DOS": 0.9973753280839895,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.493399027864139
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9996608828350195,
+        "macro_f1": 0.9995658543102959,
+        "weighted_f1": 0.9996610968040452,
+        "per_class_f1": {
+          "BENIGN": 0.9996440014239943,
+          "BOTNET": 1.0,
+          "BRUTE_FORCE": 1.0,
+          "DDOS": 1.0,
+          "DOS": 0.9977511244377811,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.0778462668852227
+      }
+    },
+    "20": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.9996043633075228,
+        "macro_f1": 0.9991725979206693,
+        "weighted_f1": 0.9996041734824233,
+        "per_class_f1": {
+          "BENIGN": 0.9995848899958489,
+          "BOTNET": 0.997275204359673,
+          "BRUTE_FORCE": 0.9996940960538391,
+          "DDOS": 1.0,
+          "DOS": 0.9984813971146546,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.483025320748316
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 58976,
+        "classes": [
+          "BENIGN",
+          "BOTNET",
+          "BRUTE_FORCE",
+          "DDOS",
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "accuracy": 0.999773921890013,
+        "macro_f1": 0.9996889788109726,
+        "weighted_f1": 0.9997738458802485,
+        "per_class_f1": {
+          "BENIGN": 0.9998220535025802,
+          "BOTNET": 1.0,
+          "BRUTE_FORCE": 1.0,
+          "DDOS": 0.999830422248601,
+          "DOS": 0.9984813971146546,
+          "PORT_SCAN": 1.0
+        },
+        "infer_us_per_sample": 1.1296911207822653
+      }
+    }
+  },
+  "full": {
+    "rf": {
+      "skipped": false,
+      "n_samples": 63510,
+      "classes": [
+        "BENIGN",
+        "BOTNET",
+        "BRUTE_FORCE",
+        "DDOS",
+        "DOS",
+        "PORT_SCAN"
+      ],
+      "accuracy": 0.999265207578859,
+      "macro_f1": 0.9989794772971573,
+      "weighted_f1": 0.9992654490446773,
+      "per_class_f1": {
+        "BENIGN": 0.999635435654393,
+        "BOTNET": 0.998639455782313,
+        "BRUTE_FORCE": 1.0,
+        "DDOS": 0.9988339163751457,
+        "DOS": 0.9979353062629044,
+        "PORT_SCAN": 0.9988327497081875
+      },
+      "infer_us_per_sample": 1.4017171049178707
+    },
+    "xgb": {
+      "skipped": false,
+      "n_samples": 63510,
+      "classes": [
+        "BENIGN",
+        "BOTNET",
+        "BRUTE_FORCE",
+        "DDOS",
+        "DOS",
+        "PORT_SCAN"
+      ],
+      "accuracy": 0.9994226630976749,
+      "macro_f1": 0.9993260232583235,
+      "weighted_f1": 0.9994229389829591,
+      "per_class_f1": {
+        "BENIGN": 0.9996875,
+        "BOTNET": 1.0,
+        "BRUTE_FORCE": 1.0,
+        "DDOS": 0.9991668055324112,
+        "DOS": 0.9979353062629044,
+        "PORT_SCAN": 0.9991665277546258
+      },
+      "infer_us_per_sample": 1.2712040098671629
+    }
+  },
+  "early_n": 5
+}
