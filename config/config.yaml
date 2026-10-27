@@ -45,7 +45,7 @@ capture:
 firewall:
   # "pf"  -> real pfctl backend (macOS, requires sudo + loaded anchor)
   # "dry" -> DryRunBlocker, logs intended blocks only (safe anywhere)
-  backend: dry
+  backend: pf
   anchor: ids_ips
   table: blocklist
 
