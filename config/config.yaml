@@ -15,7 +15,11 @@ source_window_seconds: 5.0
 # --- Live decision engine -------------------------------------------------
 decision:
   # Minimum classifier confidence (0-1) before an attack flow is actioned.
-  confidence_threshold: 0.90
+  # Lab traffic (our own attack scripts) scores lower than CICIDS2017 traffic
+  # the model was trained on -- see member2_offline_modeling/README.md caveats.
+  # 0.90 is calibrated for that dataset, not our own synflood/portscan scripts,
+  # so real local attacks were never clearing it and only ever alerting.
+  confidence_threshold: 0.50
   # How many suspicious flows from the same source before it is blocked.
   # 1 = block on first confident detection. Higher = more conservative.
   repeat_offense: 2
