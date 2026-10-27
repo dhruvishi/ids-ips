@@ -1,0 +1,175 @@
+{
+  "targets": {
+    "3": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9966949952785646,
+        "macro_f1": 0.9959407012735619,
+        "weighted_f1": 0.9966908644242108,
+        "per_class_f1": {
+          "BENIGN": 0.9941908713692946,
+          "DOS": 0.9976905311778291
+        },
+        "infer_us_per_sample": 6.283620384286973
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9966949952785646,
+        "macro_f1": 0.9959407012735619,
+        "weighted_f1": 0.9966908644242108,
+        "per_class_f1": {
+          "BENIGN": 0.9941908713692946,
+          "DOS": 0.9976905311778291
+        },
+        "infer_us_per_sample": 0.4625037827857043
+      }
+    },
+    "5": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9966949952785646,
+        "macro_f1": 0.9959407012735619,
+        "weighted_f1": 0.9966908644242108,
+        "per_class_f1": {
+          "BENIGN": 0.9941908713692946,
+          "DOS": 0.9976905311778291
+        },
+        "infer_us_per_sample": 6.338015580822462
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9957507082152974,
+        "macro_f1": 0.9947861093111794,
+        "weighted_f1": 0.9957475317095759,
+        "per_class_f1": {
+          "BENIGN": 0.9925434962717481,
+          "DOS": 0.9970287223506108
+        },
+        "infer_us_per_sample": 0.3760424860321316
+      }
+    },
+    "10": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9971671388101983,
+        "macro_f1": 0.9965292533579502,
+        "weighted_f1": 0.9971671388101983,
+        "per_class_f1": {
+          "BENIGN": 0.9950413223140496,
+          "DOS": 0.9980171844018506
+        },
+        "infer_us_per_sample": 6.229933903124307
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9971671388101983,
+        "macro_f1": 0.9965258033191318,
+        "weighted_f1": 0.9971657292816466,
+        "per_class_f1": {
+          "BENIGN": 0.9950331125827815,
+          "DOS": 0.9980184940554822
+        },
+        "infer_us_per_sample": 0.39854818406295844
+      }
+    },
+    "20": {
+      "rf": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9957507082152974,
+        "macro_f1": 0.994796459452266,
+        "weighted_f1": 0.9957517603087518,
+        "per_class_f1": {
+          "BENIGN": 0.9925681255161024,
+          "DOS": 0.9970247933884298
+        },
+        "infer_us_per_sample": 6.413302600658143
+      },
+      "xgb": {
+        "skipped": false,
+        "n_samples": 7059,
+        "classes": [
+          "BENIGN",
+          "DOS"
+        ],
+        "accuracy": 0.9957507082152974,
+        "macro_f1": 0.994796459452266,
+        "weighted_f1": 0.9957517603087518,
+        "per_class_f1": {
+          "BENIGN": 0.9925681255161024,
+          "DOS": 0.9970247933884298
+        },
+        "infer_us_per_sample": 0.36982580891003913
+      }
+    }
+  },
+  "full": {
+    "rf": {
+      "skipped": false,
+      "n_samples": 6843,
+      "classes": [
+        "BENIGN",
+        "DOS"
+      ],
+      "accuracy": 0.9980516317584024,
+      "macro_f1": 0.997649690555946,
+      "weighted_f1": 0.9980506849004461,
+      "per_class_f1": {
+        "BENIGN": 0.9966777408637874,
+        "DOS": 0.9986216402481047
+      },
+      "infer_us_per_sample": 6.468196776484607
+    },
+    "xgb": {
+      "skipped": false,
+      "n_samples": 6843,
+      "classes": [
+        "BENIGN",
+        "DOS"
+      ],
+      "accuracy": 0.997564539698003,
+      "macro_f1": 0.9970606839200082,
+      "weighted_f1": 0.9975627613834923,
+      "per_class_f1": {
+        "BENIGN": 0.9958437240232751,
+        "DOS": 0.9982776438167413
+      },
+      "infer_us_per_sample": 0.4115928063342412
+    }
+  },
+  "early_n": 5
+}
