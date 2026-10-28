@@ -52,6 +52,9 @@ drive early detection (ablation: remove them and N=1 F1 collapses to 0.438).
 ### Containment latency
 mean **2.9 ms**, max **17.9 ms**, min 0 ms -> every block in under 20 ms.
 
+### Throughput
+Processing throughput (full pipeline, measured by timing a replay): **~193 packets/sec** (7,267 packets in 37.6 s), about 52 flows/sec. The bottleneck is Scapy packet parsing and per-packet Python work, **not** the model (inference is ~microseconds/flow). This is the practical live-capture limit before packets drop, and motivates a compiled-language capture layer as future work.
+
 ### Live false-positive rate
 At the 0.55 threshold needed to catch real attacks, **3 of 4 unique blocked IPs
 were legitimate** (Google DNS 8.8.8.8, Cloudflare 162.159.61.3, one more). On
