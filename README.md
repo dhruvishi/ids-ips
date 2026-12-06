@@ -93,7 +93,7 @@ The feature-importance chart pointed at `dest_port` and the per-source sliding-w
 
 ---
 
-## Live evaluation (team)
+## Live evaluation
 
 We ran the IPS on a victim Mac with my 6-class RF model, and a second Mac launched real attacks over an isolated hotspot.
 
@@ -113,71 +113,6 @@ Details: [`docs/live_results.md`](docs/live_results.md) · [`docs/results_summar
 
 ---
 
-## Quick start
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && pip install -e .
-```
-
-**Run the full pipeline without the dataset or root access** (synthetic traffic, dry-run firewall):
-
-```bash
-python scripts/make_synthetic_pcaps.py
-python -m ips.cli extract --pcaps tests/fixtures/combined.pcap \
-    --labels tests/fixtures/labels.csv --out data/feats.csv
-python -m ips.cli train --data data/feats.csv --out models/ --early-n 5
-python -m ips.cli replay --pcap tests/fixtures/combined.pcap \
-    --model models/model_rf_N5.joblib --config config/config.yaml
-```
-
-**Reproduce my offline results** (CICIDS2017 PCAPs and label CSVs required):
-
-```bash
-python scripts/cicids_labels.py --csvs "cic/TrafficLabelling*/Tuesday*ISCX.csv" \
-    --out data/labels_Tuesday.csv --group
-python -m ips.cli extract --pcaps pcaps/Tuesday-WorkingHours.pcap \
-    --labels data/labels_Tuesday.csv --cap BENIGN=10000 --out data/feats_Tuesday.csv
-# repeat for each day, merge into data/feats_all.csv
-# (the merged set ships as member2_offline_modeling/data/feats_all.csv.gz)
-python -m ips.cli train --data data/feats_all.csv --out models/ --n-sweep 1 3 5 10 20 --early-n 5
-python scripts/gen_plots.py models/ results/
-python scripts/extra_plots.py models/ results/
-python scripts/ablation.py data/feats_all.csv results/
-```
-
-**Live mode (macOS, root):**
-
-```bash
-sudo ./pf/setup_pf.sh
-sudo python -m ips.cli run-live --iface en0 \
-    --model member2_offline_modeling/models/model_rf_N5.joblib --config config/config.yaml
-streamlit run dashboard/app.py -- --state logs/state.json
-sudo ./pf/teardown_pf.sh
-```
-
-**Tests** (also run in GitHub Actions CI):
-
-```bash
-python scripts/make_synthetic_pcaps.py && pytest -q
-```
-
-> ⚠️ The scripts in `attacks/` are for isolated lab networks you own. They refuse non-private targets and require `I_OWN_THIS_NETWORK=yes`.
-
----
-
-## Repository layout
-
-```
-member2_offline_modeling/  ← my work: dataset, models, figures, results, ablation
-member1_core_and_live/     core system + live prevention results
-src/ips/                   shared flow/feature core, training, decision engine, blocker, CLI
-scripts/                   label prep, plotting, ablation, live report, synthetic PCAPs
-attacks/                   lab-only attack scripts + victim web server
-dashboard/  pf/  config/   Streamlit UI, firewall anchor, runtime config
-tests/  docs/              unit + integration tests, results write-ups
-```
-
 ## Limitations and future work
 
 - The model protects a single host, not a whole network. An attacker who spoofs or rotates source IPs can evade source-based blocking.
@@ -188,9 +123,9 @@ tests/  docs/              unit + integration tests, results write-ups
 
 Built by a team of four:
 
-- **Dhruvishi**: offline modelling (Member 2)
+- **Dhruvishi Amin**: offline modelling (Member 2)
 - **Aditi Ilavajuthy**: core system and live prevention (Member 1)
 - **Diya Nagaraj**: lab attack traffic
-- Fourth member: generalisation testing (Member 4)
+- **Disha Kurkuri**: generalisation testing (Member 4)
 
 Original team repository: [ailavajuthy/ids-ips](https://github.com/ailavajuthy/ids-ips)
